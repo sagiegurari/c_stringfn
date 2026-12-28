@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = stringfn_clone_or_null("TEST");
 

@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = stringfn_to_lowercase(" 123 abc ABC !@#$%^&*()_+-=\\/?<>| ");
 

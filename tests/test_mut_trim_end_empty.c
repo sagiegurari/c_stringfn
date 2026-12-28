@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   char *input  = strdup("");
   char *string = stringfn_mut_trim_end(input);

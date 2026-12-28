@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   struct StringFNStrings strings = stringfn_split_lines_and_trim("  \r\t  123  \t  \r  \n321\n  \r\r \t 123  \t   \r");
 

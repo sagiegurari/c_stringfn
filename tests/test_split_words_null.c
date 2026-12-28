@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   struct StringFNStrings strings = stringfn_split_words(NULL);
 

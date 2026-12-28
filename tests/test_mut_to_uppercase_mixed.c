@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = strdup(" 123 abc ABC !@#$%^&*()_+-=\\/?<>| ");
 

@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   bool result = stringfn_ends_with(NULL, "");
 

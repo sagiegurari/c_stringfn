@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = stringfn_trim("     \r\n\t        123      \r\n\t       ");
 

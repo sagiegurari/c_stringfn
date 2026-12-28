@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   stringfn_mut_replace(NULL, 's', 't');
 }

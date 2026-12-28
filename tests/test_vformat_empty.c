@@ -18,7 +18,7 @@ void test_with_args(char *format, ...)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   test_with_args("", "test");
 }

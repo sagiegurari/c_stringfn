@@ -3,7 +3,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = stringfn_format("test %d format %s", 1, "test");
 

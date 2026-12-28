@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   char *input  = strdup("abc");
   char *string = stringfn_mut_substring(input, 1, 0);
