@@ -2,7 +2,7 @@
 
 ### v0.1.7 (2026-12-28)
 
-* Pin cmake-modules to v0.5.2, require CMake 3.16
+* Require CMake 3.16
 * Update GitHub Actions (checkout v4, CodeQL v3)
 * Fix ctype calls on signed char, trim of all-whitespace strings, join separator after empty string, unchecked mallocs
 
