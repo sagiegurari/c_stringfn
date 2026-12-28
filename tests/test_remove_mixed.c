@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = stringfn_remove("12344321 test abc ABC 12344321", "1bC ");
 
@@ -12,7 +12,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

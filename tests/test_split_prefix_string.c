@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   struct StringFNStrings strings = stringfn_split("abc", 'a');
 
@@ -14,7 +14,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

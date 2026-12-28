@@ -2,13 +2,13 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   stringfn_mut_to_lowercase(NULL);
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

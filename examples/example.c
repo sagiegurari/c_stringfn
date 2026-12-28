@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-int main()
+int main(void)
 {
   printf("Library Examples:\n");
 

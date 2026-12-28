@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   struct StringFNStrings strings = stringfn_split_words("  \r\t  1    2 \t \t 3  \t  \r  \n321\n  \r\r \t 123  \t   \r");
 
@@ -17,7 +17,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

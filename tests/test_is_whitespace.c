@@ -2,7 +2,7 @@
 #include "test.h"
 
 
-void test_impl()
+void test_impl(void)
 {
   assert_true(stringfn_is_whitespace(' '));
   assert_true(stringfn_is_whitespace('\n'));
@@ -12,7 +12,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

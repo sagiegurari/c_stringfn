@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = stringfn_replace(" 12ts3 abstc ABSTC !@#$%^&*()_+-=\\/?<>| s", 's', 't');
 
@@ -13,7 +13,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

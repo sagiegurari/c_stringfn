@@ -21,6 +21,11 @@ char *stringfn_new_empty_string(void)
 {
   char *string = malloc(sizeof(char));
 
+  if (string == NULL)
+  {
+    return(NULL);
+  }
+
   string[0] = '\0';
 
   return(string);
@@ -93,7 +98,7 @@ bool stringfn_ends_with(const char *string, const char *suffix)
 
 bool stringfn_is_whitespace(char character)
 {
-  return(isspace(character) || character == '\r' || character == '\n' || character == '\t');
+  return(isspace((unsigned char)character) || character == '\r' || character == '\n' || character == '\t');
 }
 
 
@@ -112,7 +117,7 @@ bool stringfn_is_digits(const char *string)
 
   for (size_t index = 0; index < length; index++)
   {
-    if (!isdigit(string[index]))
+    if (!isdigit((unsigned char)string[index]))
     {
       return(false);
     }
@@ -137,7 +142,7 @@ bool stringfn_is_ascii(const char *string)
 
   for (size_t index = 0; index < length; index++)
   {
-    if (!isascii(string[index]))
+    if (!isascii((unsigned char)string[index]))
     {
       return(false);
     }
@@ -234,14 +239,12 @@ char *stringfn_mut_trim_end(char *string)
     return(string);
   }
 
-  char   *end_ptr = string + len - 1;
-  size_t counter  = 0;
-  while ((counter < len) && stringfn_is_whitespace(*end_ptr))
+  size_t end_index = len;
+  while (end_index > 0 && stringfn_is_whitespace(string[end_index - 1]))
   {
-    end_ptr--;
-    counter++;
+    end_index--;
   }
-  *(end_ptr + 1) = '\0';
+  string[end_index] = '\0';
 
   return(string);
 }
@@ -286,9 +289,9 @@ void stringfn_mut_to_uppercase(char *string)
 
   for (size_t index = 0; index < len; index++)
   {
-    if (islower(string[index]))
+    if (islower((unsigned char)string[index]))
     {
-      string[index] = (char)toupper(string[index]);
+      string[index] = (char)toupper((unsigned char)string[index]);
     }
   }
 }
@@ -305,9 +308,9 @@ void stringfn_mut_to_lowercase(char *string)
 
   for (size_t index = 0; index < len; index++)
   {
-    if (isupper(string[index]))
+    if (isupper((unsigned char)string[index]))
     {
-      string[index] = (char)tolower(string[index]);
+      string[index] = (char)tolower((unsigned char)string[index]);
     }
   }
 }
@@ -333,7 +336,12 @@ char *stringfn_remove(char *string, char *search)
     return(stringfn_clone_or_null(string));
   }
 
-  bool   *flags   = malloc(sizeof(bool) * (string_len + 1));
+  bool   *flags = malloc(sizeof(bool) * (string_len + 1));
+
+  if (flags == NULL)
+  {
+    return(NULL);
+  }
   size_t new_size = 0;
   for (size_t string_index = 0; string_index < string_len; string_index++)
   {
@@ -355,7 +363,13 @@ char *stringfn_remove(char *string, char *search)
     }
   }
 
-  char   *updated = malloc(sizeof(char) * (new_size + 1));
+  char *updated = malloc(sizeof(char) * (new_size + 1));
+
+  if (updated == NULL)
+  {
+    free(flags);
+    return(NULL);
+  }
 
   size_t updated_index = 0;
   for (size_t index = 0; index < string_len; index++)
@@ -422,25 +436,34 @@ char *stringfn_join(char **strings, char *separator, size_t start_index, size_t 
   size_t separator_size = strlen(separator);
   size_t total_size     = 0;
   size_t end_index      = start_index + count;
+  bool   first          = true;
   for (size_t index = start_index; index < end_index; index++)
   {
     if (strings[index] != NULL)
     {
-      if (total_size)
+      if (!first)
       {
         total_size = total_size + separator_size;
       }
+      first      = false;
       total_size = total_size + strlen(strings[index]);
     }
   }
 
   char   *string = malloc(sizeof(char) * (total_size + 1));
-  size_t ptr     = 0;
+
+  if (string == NULL)
+  {
+    return(NULL);
+  }
+
+  size_t ptr = 0;
+  first      = true;
   for (size_t index = start_index; index < end_index; index++)
   {
     if (strings[index] != NULL)
     {
-      if (ptr)
+      if (!first)
       {
         for (size_t i = 0; i < separator_size; i++)
         {
@@ -448,6 +471,8 @@ char *stringfn_join(char **strings, char *separator, size_t start_index, size_t 
           ptr++;
         }
       }
+
+      first = false;
 
       size_t len = strlen(strings[index]);
       for (size_t i = 0; i < len; i++)
@@ -661,7 +686,14 @@ char *stringfn_vformat(const char *format, va_list args)
   }
 
   size_t length_size = (size_t)length;
-  char   *buffer     = malloc(sizeof(char) * (length_size + 1));
+  char *buffer = malloc(sizeof(char) * (length_size + 1));
+
+  if (buffer == NULL)
+  {
+    va_end(args_clone);
+    return(NULL);
+  }
+
   vsnprintf(buffer, length_size + 1, format, args_clone);
   buffer[length_size] = '\0';
 
@@ -679,6 +711,11 @@ static char *_stringfn_clone_substring(const char *string, size_t start, size_t 
   }
 
   char *target = malloc(sizeof(char) * (length + 1));
+
+  if (target == NULL)
+  {
+    return(NULL);
+  }
 
   for (size_t index = 0; index < length; index++)
   {
@@ -781,13 +818,20 @@ static char *_stringfn_trim(const char *string, bool trim_start, bool trim_end)
   size_t end = len - 1;
   if (trim_end)
   {
-    for (size_t index = len - 1; index >= start; index--)
+    bool found = false;
+    for (size_t index = len; index-- > start; )
     {
       if (!stringfn_is_whitespace(string[index]))
       {
-        end = index;
+        found = true;
+        end   = index;
         break;
       }
+    }
+
+    if (!found)
+    {
+      return(stringfn_new_empty_string());
     }
   }
 
@@ -798,6 +842,12 @@ static char *_stringfn_trim(const char *string, bool trim_start, bool trim_end)
   }
 
   char *trimmed = malloc(sizeof(char) * (len + 1));
+
+  if (trimmed == NULL)
+  {
+    return(NULL);
+  }
+
   memcpy(trimmed, &string[start], len);
   trimmed[len] = '\0';
 

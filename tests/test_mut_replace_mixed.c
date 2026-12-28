@@ -3,7 +3,7 @@
 #include <string.h>
 
 
-void test_impl()
+void test_impl(void)
 {
   char *string = strdup(" 12ts3 abstc ABSTC !@#$%^&*()_+-=\\/?<>| s");
 
@@ -15,7 +15,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

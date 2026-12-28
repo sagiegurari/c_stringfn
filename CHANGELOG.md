@@ -1,5 +1,11 @@
 ## CHANGELOG
 
+### v0.1.7 (2026-12-28)
+
+* Require CMake 3.16
+* Update GitHub Actions (checkout v4, CodeQL v3)
+* Fix ctype calls on signed char, trim of all-whitespace strings, join separator after empty string, unchecked mallocs
+
 ### v0.1.6 (2023-12-07)
 
 * New stringfn_clone_or_null function
